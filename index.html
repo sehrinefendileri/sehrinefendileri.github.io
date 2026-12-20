@@ -923,13 +923,6 @@
                         <a href="https://sehrinefendileri.com/Fungun-Tarama-Arsivi/" target="_blank" rel="noopener noreferrer" class="card-btn">Arşivi Aç</a>
                     </div>
 
-                    <div class="feature-card fade-in delay-2">
-                        <i class="fas fa-users"></i>
-                        <h3>KLAN ÜYELİĞİ BAŞVURUSU</h3>
-                        <p>Şehrin Efendileri klan üyeliği başvurusu ve üyelik şartları.</p>
-                        <a href="https://klan-uyeligi.sehrinefendileri.com/" target="_blank" rel="noopener noreferrer" class="card-btn">Başvuru Yap</a>
-                    </div>
-
                 </div>
             </div>
         </section>
@@ -1085,7 +1078,7 @@
             const top3 = document.getElementById('top3');
 
             function updateTopPlayers() {
-                fetch('https://cs16-stats.onrender.com/api/top3')
+                fetch('https://genelsiralama.sehrinefendileri.com/api/top3')
                     .then(response => {
                         if (!response.ok) {
                             throw new Error('Top 3 verileri alınamadı.');
