@@ -1,156 +1,154 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Duyurular | ŞEHRİN EFENDİLERİ</title>
+    <title>Duyurular | ŞEHRİN EFENDİLERİ</title>
 
-<meta name="description" content="Şehrin Efendileri Counter-Strike 1.6 sunucusunun resmî duyuruları.">
+    <meta name="description" content="Şehrin Efendileri Counter-Strike 1.6 sunucusunun resmî duyuruları.">
+    <meta name="theme-color" content="#050d16">
 
-<link rel="icon" href="banner.jpg">
+    <link rel="canonical" href="https://sehrinefendileri.com/duyurular.html">
+    <link rel="icon" type="image/jpeg" href="banner.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
-}
-
-body{
-background:#050505;
-color:#fff;
-}
-
-header{
-background:#111;
-padding:25px;
-text-align:center;
-border-bottom:2px solid #7f1d1d;
-}
-
-header h1{
-font-size:38px;
-letter-spacing:3px;
-}
-
-header p{
-margin-top:10px;
-color:#bbb;
-}
-
-.container{
-max-width:900px;
-margin:60px auto;
-padding:0 20px;
-}
-
-.announcement{
-background:#111;
-border-left:5px solid #991b1b;
-padding:30px;
-border-radius:10px;
-margin-bottom:30px;
-box-shadow:0 10px 25px rgba(0,0,0,.35);
-}
-
-.date{
-display:inline-block;
-background:#7f1d1d;
-padding:6px 12px;
-border-radius:20px;
-font-size:14px;
-font-weight:bold;
-margin-bottom:18px;
-}
-
-.announcement h2{
-margin-bottom:15px;
-font-size:28px;
-}
-
-.announcement p{
-line-height:1.8;
-color:#ddd;
-font-size:17px;
-}
-
-.back{
-text-align:center;
-margin:60px 0;
-}
-
-.back a{
-display:inline-block;
-padding:14px 28px;
-background:#7f1d1d;
-color:#fff;
-text-decoration:none;
-border-radius:8px;
-font-weight:bold;
-transition:.3s;
-}
-
-.back a:hover{
-background:#991b1b;
-}
-
-footer{
-padding:35px;
-text-align:center;
-color:#777;
-border-top:1px solid #222;
-}
-
-</style>
-
+    <link rel="stylesheet" href="theme.css">
 </head>
-<body>
+<body class="announcements-page">
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="progressBar"></div>
+    </div>
 
-<header>
+    <header id="header">
+        <nav class="nav-container" aria-label="Ana menü">
+            <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html#hero">Ana Sayfa</a></li>
+                    <li><a href="index.html#istatistikler">İstatistikler</a></li>
+                    <li><a href="index.html#oyuncu-araclari">Oyuncu Araçları</a></li>
+                    <li><a href="index.html#sunucu-bilgileri">Sunucu</a></li>
+                    <li><a href="index.html#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="adminler.html">Admin Ekibi</a></li>
+                    <li><a href="kurallar.html">Kurallar</a></li>
+                    <li><a href="index.html#topluluk">Topluluk</a></li>
+                </ul>
 
-<h1>ŞEHRİN EFENDİLERİ</h1>
+                <a href="steam://connect/95.173.173.81:27015" id="btn-header-connect" class="header-btn">SUNUCUYA BAĞLAN</a>
 
-<p>Resmî Duyurular</p>
+                <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Menüyü aç" aria-controls="nav-links" aria-expanded="false">
+                    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path id="menu-icon" d="M3 5H21 M3 12H21 M3 19H21"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
 
-</header>
+    <main>
+        <section class="page-header" aria-labelledby="page-title">
+            <div class="page-header-content">
+                <span class="eyebrow">Şehrin Efendileri</span>
+                <h1 id="page-title">Resmî Duyurular</h1>
+            </div>
+        </section>
 
-<div class="container">
+        <section class="announcements-section" aria-label="Sunucu duyuruları">
+            <div class="container">
+                <article class="announcement" aria-labelledby="poolday-title">
+                    <time class="date" datetime="2026-06-27">27 Haziran 2026</time>
+                    <h2 id="poolday-title">Haftalık Poolday Turnuvası</h2>
+                    <p>
+                        Her hafta sunucumuzda <strong>Poolday Turnuvası</strong> düzenlenmektedir.
+                        Turnuvaya katılmak isteyen oyuncular, Instagram hesabımız veya Discord sunucumuz üzerinden bizimle iletişime geçebilirler.
+                        Tüm oyuncularımıza başarılar dileriz.
+                    </p>
+                    <div class="community-socials">
+                        <a class="social-btn" href="https://www.instagram.com/sehrinefendilerics16/" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-instagram" aria-hidden="true"></i> Instagram
+                        </a>
+                        <a class="social-btn" href="https://discord.gg/8t8bNDrCZg" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-discord" aria-hidden="true"></i> Discord
+                        </a>
+                    </div>
+                </article>
 
-<div class="announcement">
+                <div class="back">
+                    <a href="index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Ana Sayfaya Dön</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
-<span class="date">27 Haziran 2026</span>
+    <footer>
+        <div class="container">
+            <div class="footer-logo">ŞEHRİN <span>EFENDİLERİ</span></div>
+            <p class="footer-desc">Counter-Strike 1.6 topluluğu ve oyuncu platformu.</p>
 
-<h2>Haftalık Poolday Turnuvası</h2>
+            <div class="footer-links">
+                <a href="index.html#hero">Ana Sayfa</a>
+                <a href="index.html#hakkimizda">Hakkımızda</a>
+                <a href="kurallar.html">Kurallar</a>
+                <a href="duyurular.html" aria-current="page">Duyurular</a>
+                <a href="https://discord.gg/8t8bNDrCZg" target="_blank" rel="noopener noreferrer">Discord</a>
+                <a href="https://www.instagram.com/sehrinefendilerics16/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
 
-<p>
-Her hafta sunucumuzda <strong>Poolday Turnuvası</strong> düzenlenmektedir.
-Turnuvaya katılmak isteyen oyuncular, Instagram hesabımız veya Discord sunucumuz üzerinden bizimle iletişime geçebilirler.
-Tüm oyuncularımıza başarılar dileriz.
-</p>
+            <p class="footer-copyright">© 2024 - <span id="year">2026</span> ŞEHRİN EFENDİLERİ</p>
+        </div>
+    </footer>
 
-</div>
+    <a href="#" id="scrollToTop" class="scroll-to-top" aria-label="Yukarı Çık">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </a>
 
-<div class="back">
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            const mobileMenuBtn = document.getElementById('mobile-menu');
+            const navLinks = document.getElementById('nav-links');
 
-<a href="index.html">
-<i class="fas fa-arrow-left"></i>
-Ana Sayfaya Dön
-</a>
+            function setMenu(open) {
+                navLinks.classList.toggle('active', open);
+                mobileMenuBtn.setAttribute('aria-expanded', String(open));
+                mobileMenuBtn.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+                document.getElementById('menu-icon').setAttribute('d',
+                    open ? 'M5 5L19 19 M19 5L5 19' : 'M3 5H21 M3 12H21 M3 19H21');
+            }
+            mobileMenuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('active')));
+            document.addEventListener('click', event => {
+                if (!mobileMenuBtn.contains(event.target) &&
+                    (!navLinks.contains(event.target) || event.target.closest('a'))) setMenu(false);
+            });
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+                    setMenu(false);
+                    mobileMenuBtn.focus();
+                }
+            });
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 1080) setMenu(false);
+            });
 
-</div>
+            const bar = document.getElementById('progressBar');
+            const topButton = document.getElementById('scrollToTop');
 
-</div>
+            function updateScroll() {
+                const root = document.documentElement;
+                const distance = root.scrollHeight - root.clientHeight;
+                const percent = distance > 0 ? window.scrollY / distance * 100 : 0;
+                bar.style.width = Math.max(0, Math.min(100, percent)) + '%';
+                topButton.classList.toggle('show', window.scrollY > 400);
+            }
 
-<footer>
-
-© 2026 ŞEHRİN EFENDİLERİ
-
-</footer>
-
+            window.addEventListener('scroll', updateScroll, { passive: true });
+            window.addEventListener('resize', updateScroll);
+            topButton.addEventListener('click', event => {
+                event.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'auto' });
+            });
+            updateScroll();
+        });
+    </script>
 </body>
 </html>

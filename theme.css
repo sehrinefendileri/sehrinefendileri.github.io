@@ -1,0 +1,2925 @@
+/* =========================================================
+   ŞEHRİN EFENDİLERİ
+   ORTAK TASARIM DOSYASI
+   Counter-Strike 1.6 | Poolday
+   ========================================================= */
+
+
+/* =========================================================
+   01. RENKLER VE GENEL DEĞİŞKENLER
+   ========================================================= */
+
+:root {
+    color-scheme: dark;
+
+    --bg-main: #050d16;
+    --bg-secondary: #081522;
+    --bg-dark: #030a12;
+
+    --color-primary: #42d9e8;
+    --color-primary-hover: #71e9f5;
+    --color-accent: #42d9e8;
+    --color-blue: #147b9a;
+
+    --color-white: #f3f8fb;
+    --color-silver: #c6d6df;
+    --color-muted: #9bb3c5;
+
+    --color-success: #4ade80;
+    --color-danger: #f87171;
+    --color-warning: #fbbf24;
+
+    --color-gold: #facc15;
+    --color-silver-rank: #d1d5db;
+    --color-bronze: #d8945c;
+
+    --glass-bg: rgba(5, 14, 25, 0.88);
+    --glass-border: rgba(119, 226, 240, 0.17);
+
+    --card-bg: rgba(7, 20, 33, 0.94);
+    --card-hover: rgba(10, 30, 47, 0.97);
+
+    --border-color: rgba(119, 226, 240, 0.18);
+    --border-hover: rgba(66, 217, 232, 0.58);
+
+    --shadow-small: 0 6px 20px rgba(0, 0, 0, 0.18);
+    --shadow-medium: 0 12px 35px rgba(0, 0, 0, 0.28);
+    --shadow-large: 0 20px 70px rgba(0, 0, 0, 0.38);
+
+    --radius-small: 6px;
+    --radius-medium: 10px;
+    --radius-large: 14px;
+
+    --container-width: 1200px;
+    --header-height: 76px;
+
+    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* =========================================================
+   02. GENEL SIFIRLAMA
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 20px);
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--bg-main);
+    color: var(--color-white);
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition:
+        color var(--transition-smooth),
+        background-color var(--transition-smooth),
+        border-color var(--transition-smooth),
+        transform var(--transition-smooth),
+        box-shadow var(--transition-smooth);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--color-white);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+p {
+    color: var(--color-silver);
+}
+
+::selection {
+    background: var(--color-primary);
+    color: var(--bg-dark);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 5px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   03. ARKA PLAN
+   ========================================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background-image: url("banner.jpg");
+    background-size: cover;
+    background-position: center 38%;
+    background-repeat: no-repeat;
+
+    filter: saturate(0.9);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        rgba(2, 8, 16, 0.54) 0%,
+        rgba(3, 12, 22, 0.72) 42%,
+        rgba(4, 13, 23, 0.88) 75%,
+        rgba(5, 13, 22, 0.96) 100%
+    );
+}
+
+
+/* =========================================================
+   04. GENEL SAYFA YAPISI
+   ========================================================= */
+
+.container,
+.wrap,
+.nav-container {
+    width: min(var(--container-width), 92%);
+    margin-inline: auto;
+}
+
+main {
+    min-height: 65vh;
+}
+
+main > section {
+    padding: 55px 0;
+}
+
+main > section[id] {
+    scroll-margin-top: 12px;
+}
+
+.section-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 30px;
+
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.section-title::before {
+    content: "";
+    width: 4px;
+    height: 30px;
+    flex-shrink: 0;
+
+    background: var(--color-primary);
+    border-radius: 3px;
+}
+
+.section-description {
+    max-width: 750px;
+    margin-bottom: 28px;
+    color: var(--color-muted);
+    font-size: 15px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 15px;
+
+    color: var(--color-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   05. ÜST MENÜ
+   ========================================================= */
+
+#header,
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+    min-height: var(--header-height);
+
+    background: rgba(3, 10, 18, 0.94);
+    border-bottom: 1px solid var(--border-color);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    transition:
+        background var(--transition-smooth),
+        box-shadow var(--transition-smooth);
+}
+
+.nav-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    min-height: var(--header-height);
+}
+
+.brand,
+.nav-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    flex-shrink: 0;
+
+    color: var(--color-white);
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.brand span,
+.nav-logo span {
+    color: var(--color-primary);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+
+    margin-inline: auto;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    list-style: none;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a {
+    position: relative;
+    display: inline-block;
+
+    padding: 10px 0;
+
+    color: #c9d9e5;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--color-primary);
+
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-smooth);
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.nav-links a[aria-current="page"] {
+    color: var(--color-primary);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after,
+.nav-links a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+.menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-small);
+
+    background: rgba(66, 217, 232, 0.06);
+    color: var(--color-white);
+
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    color: var(--color-primary);
+    border-color: var(--border-hover);
+}
+
+
+/* =========================================================
+   06. BUTONLAR
+   ========================================================= */
+
+.btn,
+.btn-connect,
+.header-btn,
+.card-btn,
+.btn-all-announcements,
+.social-btn,
+.back a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 46px;
+    padding: 12px 22px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.3px;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition-smooth),
+        background var(--transition-smooth),
+        color var(--transition-smooth),
+        border-color var(--transition-smooth),
+        box-shadow var(--transition-smooth);
+}
+
+.btn,
+.btn-connect,
+.btn-all-announcements {
+    background: var(--color-primary);
+    color: #03121a;
+    border-color: var(--color-primary);
+}
+
+.btn:hover,
+.btn-connect:hover,
+.btn-all-announcements:hover {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 24px rgba(66, 217, 232, 0.2);
+}
+
+.header-btn {
+    flex-shrink: 0;
+
+    min-height: 41px;
+    padding: 11px 17px;
+
+    background: rgba(66, 217, 232, 0.08);
+    border-color: rgba(66, 217, 232, 0.4);
+    color: var(--color-primary);
+
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.header-btn:hover {
+    background: var(--color-primary);
+    color: var(--bg-dark);
+}
+
+.btn.secondary,
+.btn-secondary,
+.card-btn,
+.social-btn,
+.back a {
+    background: rgba(66, 217, 232, 0.055);
+    color: var(--color-primary);
+    border-color: rgba(66, 217, 232, 0.28);
+}
+
+.btn.secondary:hover,
+.btn-secondary:hover,
+.card-btn:hover,
+.social-btn:hover,
+.back a:hover {
+    background: rgba(66, 217, 232, 0.14);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+
+    transform: translateY(-2px);
+}
+
+.btn:active,
+.btn-connect:active,
+.card-btn:active,
+.social-btn:active,
+.header-btn:active {
+    transform: translateY(0);
+}
+
+.actions,
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    margin-top: 26px;
+}
+
+
+/* =========================================================
+   07. ANA SAYFA GİRİŞ ALANI
+   ========================================================= */
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    width: min(var(--container-width), 92%);
+    min-height: 590px;
+
+    margin-inline: auto;
+    padding: 65px 0;
+}
+
+.hero-content,
+.hero-card {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+
+    padding: 38px;
+
+    background: linear-gradient(
+        115deg,
+        rgba(3, 12, 22, 0.96),
+        rgba(5, 20, 33, 0.82)
+    );
+
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-medium);
+
+    box-shadow: var(--shadow-large);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.hero h1 {
+    margin-bottom: 20px;
+
+    font-size: clamp(42px, 5.5vw, 74px);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -2px;
+
+    color: var(--color-white);
+}
+
+.hero h1 span {
+    color: var(--color-primary);
+}
+
+.hero-desc {
+    max-width: 600px;
+
+    color: var(--color-silver);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    color: var(--color-primary);
+    font-size: 19px;
+
+    transform: translateX(-50%);
+}
+
+.scroll-indicator i {
+    animation: arrowFloat 2s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   08. SUNUCU IP KOPYALAMA
+   ========================================================= */
+
+.server-ip-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    max-width: 100%;
+    min-height: 48px;
+
+    margin-top: 25px;
+    padding: 13px 19px;
+
+    background: rgba(66, 217, 232, 0.075);
+
+    border: 1px solid rgba(66, 217, 232, 0.3);
+    border-radius: var(--radius-small);
+
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-smooth),
+        border-color var(--transition-smooth),
+        transform var(--transition-smooth);
+}
+
+.server-ip-box i {
+    color: var(--color-primary);
+}
+
+.server-ip-box:hover {
+    background: rgba(66, 217, 232, 0.15);
+    border-color: var(--color-primary);
+
+    transform: translateY(-2px);
+}
+
+.server-ip-box:active {
+    transform: translateY(0);
+}
+
+#ip-text {
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.4px;
+}
+
+
+/* =========================================================
+   09. CANLI SUNUCU DURUMU
+   ========================================================= */
+
+.server-status-badge {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        1px
+        minmax(0, 1fr)
+        1px
+        minmax(0, 1.2fr);
+
+    align-items: center;
+    gap: 18px;
+
+    width: 100%;
+
+    margin-top: 24px;
+    padding: 20px;
+
+    background: rgba(0, 7, 14, 0.54);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+}
+
+.status-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 7px;
+
+    min-width: 0;
+}
+
+.status-col-header {
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.status-col-value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    max-width: 100%;
+    min-width: 0;
+
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.status-col-value i {
+    color: var(--color-primary);
+    font-size: 14px;
+}
+
+.status-divider {
+    width: 1px;
+    height: 43px;
+
+    background: var(--border-color);
+}
+
+.status-text {
+    color: var(--color-success);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.pulse-dot {
+    display: inline-block;
+    flex-shrink: 0;
+
+    width: 9px;
+    height: 9px;
+
+    background: var(--color-success);
+    border-radius: 50%;
+
+    animation: statusPulse 2.2s infinite;
+}
+
+#server-map-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#server-players-text {
+    font-variant-numeric: tabular-nums;
+}
+
+.player-bar {
+    width: 100%;
+    height: 5px;
+
+    margin-top: 3px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+}
+
+.player-bar-fill {
+    width: 0;
+    max-width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--color-blue),
+        var(--color-primary)
+    );
+
+    border-radius: 10px;
+
+    transition: width 0.7s ease;
+}
+
+
+/* =========================================================
+   10. SUNUCUNUN EN İYİ ÜÇ OYUNCUSU
+   ========================================================= */
+
+.top-players-section {
+    padding-top: 35px;
+    padding-bottom: 65px;
+}
+
+.top-3-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.14fr)
+        minmax(0, 1fr);
+
+    align-items: end;
+    gap: 22px;
+
+    padding-top: 20px;
+}
+
+.top-player {
+    --player-color: var(--color-silver-rank);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    min-width: 0;
+    min-height: 180px;
+
+    padding: 30px 20px;
+
+    overflow: hidden;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--player-color);
+    border-radius: var(--radius-medium);
+
+    box-shadow: var(--shadow-medium);
+
+    text-align: center;
+
+    transition:
+        transform var(--transition-smooth),
+        background var(--transition-smooth),
+        box-shadow var(--transition-smooth);
+}
+
+.top-player.first {
+    --player-color: var(--color-gold);
+
+    min-height: 215px;
+
+    background: linear-gradient(
+        160deg,
+        rgba(51, 43, 17, 0.94),
+        rgba(7, 20, 33, 0.98) 75%
+    );
+
+    box-shadow: 0 12px 35px rgba(250, 204, 21, 0.08);
+}
+
+.top-player.second {
+    --player-color: var(--color-silver-rank);
+}
+
+.top-player.third {
+    --player-color: var(--color-bronze);
+}
+
+.top-player:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-large);
+}
+
+.top-player-rank {
+    color: var(--player-color);
+    font-size: 46px;
+    line-height: 1;
+}
+
+.top-player.first .top-player-rank {
+    font-size: 58px;
+}
+
+.top-player-name {
+    width: 100%;
+
+    color: var(--player-color);
+    font-size: clamp(15px, 1.65vw, 21px);
+    font-weight: 800;
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+}
+
+.top-player.first .top-player-name {
+    font-size: clamp(17px, 1.8vw, 24px);
+}
+
+.loading {
+    opacity: 0.65;
+    animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   11. İSTATİSTİK VE OYUNCU ARAÇLARI
+   ========================================================= */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+#oyuncu-araclari .features-grid,
+#adim-adim .features-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.feature-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    min-height: 255px;
+
+    padding: 28px;
+
+    overflow: hidden;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+
+    box-shadow: var(--shadow-small);
+
+    transition:
+        transform var(--transition-smooth),
+        background var(--transition-smooth),
+        border-color var(--transition-smooth),
+        box-shadow var(--transition-smooth);
+}
+
+.feature-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--color-primary);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform var(--transition-smooth);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+
+    background: var(--card-hover);
+    border-color: var(--border-hover);
+
+    box-shadow: var(--shadow-medium);
+}
+
+.feature-card:hover::before {
+    transform: scaleX(1);
+}
+
+.feature-card > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    margin-bottom: 20px;
+
+    background: rgba(66, 217, 232, 0.085);
+    border: 1px solid rgba(66, 217, 232, 0.17);
+    border-radius: var(--radius-medium);
+
+    color: var(--color-primary);
+    font-size: 22px;
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+}
+
+.feature-card p {
+    flex-grow: 1;
+
+    margin-bottom: 24px;
+
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.feature-card .card-btn {
+    margin-top: auto;
+}
+
+
+/* =========================================================
+   12. SUNUCU BİLGİLERİ
+   ========================================================= */
+
+.server-info-bg {
+    background: rgba(3, 12, 22, 0.42);
+
+    border-top: 1px solid rgba(119, 226, 240, 0.075);
+    border-bottom: 1px solid rgba(119, 226, 240, 0.075);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 160px;
+
+    padding: 25px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+
+    transition:
+        transform var(--transition-smooth),
+        border-color var(--transition-smooth);
+}
+
+.info-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+}
+
+.info-item i {
+    margin-bottom: 5px;
+
+    color: var(--color-primary);
+    font-size: 24px;
+}
+
+.info-item .label {
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.info-item .value {
+    max-width: 100%;
+
+    color: var(--color-white);
+    font-size: 17px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   13. HAKKIMIZDA VE İÇERİK KARTLARI
+   ========================================================= */
+
+.about-card,
+.rules-card,
+.announcement-preview-card,
+.announcement,
+.card,
+.panel {
+    min-width: 0;
+
+    padding: 32px;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+
+    box-shadow: var(--shadow-small);
+
+    overflow-wrap: anywhere;
+}
+
+.about-card {
+    border-left: 3px solid var(--color-primary);
+}
+
+.about-card p,
+.rules-card p,
+.announcement p,
+.announcement-preview-card p {
+    color: var(--color-silver);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.about-card p + p,
+.announcement p + p {
+    margin-top: 18px;
+}
+
+.about-card h3,
+.announcement-preview-card h3 {
+    margin-bottom: 16px;
+    font-size: 21px;
+}
+
+#admin-ekibi .section-title,
+#kurallar .section-title,
+#topluluk .section-title {
+    justify-content: center;
+}
+
+#admin-ekibi .section-title::before,
+#kurallar .section-title::before,
+#topluluk .section-title::before {
+    display: none;
+}
+
+.all-announcements-btn-container {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 25px;
+}
+
+
+/* =========================================================
+   14. TOPLULUK BAĞLANTILARI
+   ========================================================= */
+
+.community-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-top: 25px;
+}
+
+.social-btn {
+    min-width: 220px;
+    min-height: 55px;
+
+    padding: 16px 25px;
+
+    background: var(--card-bg);
+    color: var(--color-white);
+
+    border-radius: var(--radius-medium);
+}
+
+.social-btn i {
+    font-size: 23px;
+}
+
+.social-btn .fa-discord {
+    color: #8994ff;
+}
+
+.social-btn .fa-instagram {
+    color: #f195bc;
+}
+
+.social-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+}
+
+.social-btn[href*="discord"]:hover {
+    background: rgba(88, 101, 242, 0.18);
+    border-color: #7885ff;
+}
+
+.social-btn[href*="instagram"]:hover {
+    background: rgba(225, 48, 108, 0.14);
+    border-color: #e879a6;
+}
+
+
+/* =========================================================
+   15. ALT SAYFA BAŞLIKLARI
+   ========================================================= */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 280px;
+
+    padding: 70px 0 40px;
+
+    text-align: center;
+}
+
+.page-header-content {
+    width: min(850px, 92%);
+    margin-inline: auto;
+}
+
+.page-header h1 {
+    margin-bottom: 18px;
+
+    color: var(--color-white);
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.page-header p {
+    color: var(--color-silver);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   16. ADMİN EKİBİ SAYFASI
+   ========================================================= */
+
+.admin-grid,
+.admin-page main > .container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+
+    padding-bottom: 70px;
+}
+
+.card {
+    position: relative;
+
+    transition:
+        transform var(--transition-smooth),
+        border-color var(--transition-smooth),
+        background var(--transition-smooth);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+
+    background: var(--card-hover);
+    border-color: var(--border-hover);
+}
+
+.card h2 {
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--border-color);
+
+    color: var(--color-primary);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.member {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 48px;
+
+    padding: 12px 15px;
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-radius: var(--radius-small);
+
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+    transition:
+        background var(--transition-smooth),
+        border-color var(--transition-smooth);
+}
+
+.member::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    background: var(--color-primary);
+    border-radius: 50%;
+}
+
+.member + .member {
+    margin-top: 10px;
+}
+
+.member:hover {
+    background: rgba(66, 217, 232, 0.08);
+    border-color: var(--border-color);
+}
+
+.admin-grid .card:nth-child(4),
+.admin-grid .card:nth-child(5),
+.admin-page main > .container > .card:nth-child(4),
+.admin-page main > .container > .card:nth-child(5) {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   17. KURALLAR SAYFASI
+   ========================================================= */
+
+.rules-section {
+    padding-top: 15px;
+    padding-bottom: 80px;
+}
+
+.rules-section .container {
+    max-width: 950px;
+}
+
+.rules-card h2 {
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+.rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    list-style: none;
+    counter-reset: rule;
+}
+
+.rules-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    padding: 18px;
+
+    background: rgba(255, 255, 255, 0.028);
+
+    border: 1px solid rgba(119, 226, 240, 0.09);
+    border-radius: var(--radius-small);
+
+    color: var(--color-silver);
+    font-size: 15px;
+    line-height: 1.75;
+
+    counter-increment: rule;
+
+    transition:
+        background var(--transition-smooth),
+        border-color var(--transition-smooth);
+}
+
+.rules-list li::before {
+    content: counter(rule, decimal-leading-zero);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    background: rgba(66, 217, 232, 0.09);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-small);
+
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.rules-list li:hover {
+    background: rgba(66, 217, 232, 0.05);
+    border-color: var(--border-color);
+}
+
+
+/* =========================================================
+   18. DUYURULAR SAYFASI
+   ========================================================= */
+
+.announcements-section {
+    padding-top: 15px;
+    padding-bottom: 80px;
+}
+
+.announcements-section .container {
+    max-width: 950px;
+}
+
+.announcement {
+    position: relative;
+
+    margin-bottom: 24px;
+
+    border-left: 3px solid var(--color-primary);
+
+    transition:
+        background var(--transition-smooth),
+        transform var(--transition-smooth);
+}
+
+.announcement:hover {
+    background: var(--card-hover);
+    transform: translateY(-3px);
+}
+
+.announcement .date {
+    display: inline-flex;
+    align-items: center;
+
+    margin-bottom: 18px;
+    padding: 7px 13px;
+
+    background: rgba(66, 217, 232, 0.08);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-small);
+
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.announcement h2 {
+    margin-bottom: 16px;
+
+    font-size: clamp(21px, 3vw, 28px);
+    font-weight: 800;
+}
+
+.announcement strong {
+    color: var(--color-white);
+}
+
+.back {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 35px;
+}
+
+
+/* =========================================================
+   19. FUNGUN TARAMA REHBERİ
+   ========================================================= */
+
+.fungun-page .hero {
+    justify-content: center;
+    min-height: auto;
+    padding: 70px 0 35px;
+}
+
+.fungun-page .hero-content {
+    max-width: 950px;
+
+    text-align: center;
+}
+
+.fungun-page .hero h1 {
+    font-size: clamp(30px, 4vw, 50px);
+}
+
+.fungun-page .hero-desc {
+    margin-inline: auto;
+}
+
+#rehber-video .container {
+    max-width: 950px;
+}
+
+#rehber-video .about-card {
+    padding: 15px;
+
+    background: rgba(3, 10, 18, 0.95);
+    border: 1px solid var(--border-color);
+}
+
+#rehber-video video {
+    display: block;
+    width: 100%;
+
+    max-height: 70vh;
+
+    background: #000;
+    border-radius: var(--radius-small);
+}
+
+#adim-adim .feature-card {
+    min-height: 230px;
+}
+
+#adim-adim .feature-card p {
+    margin-bottom: 0;
+}
+
+.announcement-preview-card {
+    margin-bottom: 25px;
+
+    border-left: 3px solid var(--color-warning);
+}
+
+.announcement-preview-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--color-warning);
+}
+
+.announcement-preview-card ul {
+    padding-left: 22px;
+}
+
+.announcement-preview-card li {
+    margin-bottom: 12px;
+
+    color: var(--color-silver);
+    line-height: 1.8;
+}
+
+.announcement-preview-card li:last-child {
+    margin-bottom: 0;
+}
+
+.announcement-preview-card li::marker {
+    color: var(--color-warning);
+}
+
+#aksiyon-butonlari .container > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+
+/* =========================================================
+   20. ALT BİLGİ ALANI
+   ========================================================= */
+
+footer {
+    position: relative;
+
+    margin-top: 30px;
+    padding: 50px 0 28px;
+
+    background: rgba(3, 10, 18, 0.97);
+
+    border-top: 1px solid var(--border-color);
+
+    text-align: center;
+}
+
+.footer-logo {
+    margin-bottom: 13px;
+
+    color: var(--color-white);
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+}
+
+.footer-logo span {
+    color: var(--color-primary);
+}
+
+.footer-desc {
+    margin-bottom: 25px;
+
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 26px;
+
+    margin-bottom: 30px;
+}
+
+.footer-links a {
+    color: var(--color-silver);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.footer-links a:hover {
+    color: var(--color-primary);
+}
+
+.footer-copyright {
+    padding-top: 24px;
+
+    border-top: 1px solid rgba(119, 226, 240, 0.1);
+
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   21. SAYFA İLERLEME ÇUBUĞU
+   ========================================================= */
+
+.scroll-progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 2000;
+
+    width: 100%;
+    height: 3px;
+
+    pointer-events: none;
+}
+
+.scroll-progress-bar {
+    width: 0;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #147b9a,
+        #42d9e8,
+        #8df5ff
+    );
+
+    box-shadow: 0 0 8px rgba(66, 217, 232, 0.3);
+}
+
+
+/* =========================================================
+   22. YUKARI ÇIK BUTONU
+   ========================================================= */
+
+.scroll-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 900;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 47px;
+    height: 47px;
+
+    background: rgba(7, 24, 38, 0.97);
+
+    border: 1px solid rgba(66, 217, 232, 0.4);
+    border-radius: var(--radius-medium);
+
+    color: var(--color-primary);
+    font-size: 18px;
+
+    box-shadow: var(--shadow-medium);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(15px);
+
+    transition:
+        opacity var(--transition-smooth),
+        visibility var(--transition-smooth),
+        transform var(--transition-smooth),
+        background var(--transition-smooth),
+        color var(--transition-smooth);
+}
+
+.scroll-to-top.show,
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+.scroll-to-top:hover {
+    background: var(--color-primary);
+    color: var(--bg-dark);
+
+    transform: translateY(-4px);
+}
+
+
+/* =========================================================
+   23. KAYDIRMA ÇUBUĞU
+   ========================================================= */
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #22536a #050d16;
+}
+
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #22536a;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-blue);
+}
+
+
+/* =========================================================
+   24. ANİMASYONLAR
+   ========================================================= */
+
+@keyframes statusPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.45);
+    }
+
+    70% {
+        box-shadow: 0 0 0 7px rgba(74, 222, 128, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+    }
+}
+
+@keyframes arrowFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+@keyframes loadingPulse {
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes contentEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-fade {
+    animation: heroEntrance 0.65s ease-out backwards;
+}
+
+.fade-in.visible {
+    animation: contentEntrance 0.55s ease-out backwards;
+}
+
+.fade-in.visible.delay-1 {
+    animation-delay: 0.08s;
+}
+
+.fade-in.visible.delay-2 {
+    animation-delay: 0.16s;
+}
+
+.fade-in.visible.delay-3 {
+    animation-delay: 0.24s;
+}
+
+
+/* =========================================================
+   25. KÜÇÜK MASAÜSTÜ EKRANLARI
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .nav-container {
+        gap: 18px;
+    }
+
+    .nav-right {
+        gap: 16px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .brand,
+    .nav-logo {
+        font-size: 16px;
+    }
+
+    .header-btn {
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+
+    .feature-card {
+        padding: 23px;
+    }
+}
+
+
+/* =========================================================
+   26. TABLET VE MOBİL MENÜ
+   ========================================================= */
+
+@media (max-width: 1080px) {
+    :root {
+        --header-height: 68px;
+    }
+
+    .nav-right {
+        gap: 14px;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+
+        width: min(360px, 100%);
+        max-height: calc(100dvh - var(--header-height) - 12px);
+
+        padding: 10px;
+
+        overflow-y: auto;
+
+        background: rgba(3, 12, 22, 0.99);
+
+        border: 1px solid var(--border-color);
+        border-radius: 0 0 var(--radius-medium) var(--radius-medium);
+
+        box-shadow: var(--shadow-large);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transform: translateY(-10px);
+
+        transition:
+            opacity var(--transition-smooth),
+            visibility var(--transition-smooth),
+            transform var(--transition-smooth);
+    }
+
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transform: translateY(0);
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        display: block;
+
+        width: 100%;
+        min-height: 48px;
+
+        padding: 14px 18px;
+
+        border-radius: var(--radius-small);
+
+        font-size: 14px;
+        white-space: normal;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active,
+    .nav-links a[aria-current="page"] {
+        background: rgba(66, 217, 232, 0.09);
+    }
+
+    #oyuncu-araclari .features-grid,
+    #adim-adim .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-grid,
+    .admin-page main > .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   27. MOBİL GÖRÜNÜM
+   ========================================================= */
+
+@media (max-width: 768px) {
+    :root {
+        --header-height: 64px;
+    }
+
+    body {
+        font-size: 15px;
+    }
+
+    body::before {
+        background-position: center top;
+    }
+
+    body::after {
+        background: linear-gradient(
+            180deg,
+            rgba(2, 8, 16, 0.58),
+            rgba(3, 12, 22, 0.81) 45%,
+            rgba(5, 13, 22, 0.96) 100%
+        );
+    }
+
+    .container,
+    .wrap,
+    .nav-container,
+    .hero {
+        width: 92%;
+    }
+
+    main > section {
+        padding: 38px 0;
+    }
+
+    .section-title {
+        gap: 12px;
+
+        margin-bottom: 23px;
+
+        font-size: 24px;
+        letter-spacing: -0.4px;
+    }
+
+    .section-title::before {
+        width: 3px;
+        height: 25px;
+    }
+
+    .brand,
+    .nav-logo {
+        font-size: 16px;
+    }
+
+    .nav-links {
+        width: 100%;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 45px 0 55px;
+    }
+
+    .hero-content,
+    .hero-card {
+        max-width: 100%;
+        padding: 27px 23px;
+
+        border-left-width: 3px;
+    }
+
+    .hero h1 {
+        margin-bottom: 17px;
+
+        font-size: clamp(36px, 8vw, 52px);
+        line-height: 1.06;
+        letter-spacing: -1px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero-desc {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .actions,
+    .hero-actions {
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .hero-actions > a,
+    .actions > a {
+        flex: 1 1 150px;
+    }
+
+    .server-ip-box {
+        width: 100%;
+
+        margin-top: 22px;
+        padding: 13px 12px;
+
+        font-size: 14px;
+    }
+
+    .server-status-badge {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 14px;
+
+        margin-top: 18px;
+        padding: 18px;
+    }
+
+    .status-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        align-items: center;
+        gap: 8px;
+
+        width: 100%;
+    }
+
+    .status-col-header {
+        font-size: 11px;
+    }
+
+    .status-col-value {
+        justify-content: flex-end;
+
+        font-size: 14px;
+        text-align: right;
+    }
+
+    .status-divider {
+        width: 100%;
+        height: 1px;
+    }
+
+    .player-bar {
+        grid-column: 1 / -1;
+        height: 4px;
+    }
+
+    .scroll-indicator {
+        bottom: 7px;
+    }
+
+    .top-players-section {
+        padding: 25px 0 40px;
+    }
+
+    .top-3-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+
+        padding-top: 8px;
+    }
+
+    .top-player {
+        min-height: 135px;
+
+        gap: 13px;
+        padding: 20px 8px;
+
+        border-radius: 8px;
+    }
+
+    .top-player.first {
+        min-height: 160px;
+    }
+
+    .top-player-rank {
+        font-size: 33px;
+    }
+
+    .top-player.first .top-player-rank {
+        font-size: 42px;
+    }
+
+    .top-player-name,
+    .top-player.first .top-player-name {
+        font-size: 12px;
+        line-height: 1.45;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .feature-card {
+        min-height: 225px;
+        padding: 22px;
+    }
+
+    .feature-card h3 {
+        font-size: 18px;
+    }
+
+    .feature-card p {
+        font-size: 14px;
+    }
+
+    .feature-card > i {
+        width: 45px;
+        height: 45px;
+
+        margin-bottom: 17px;
+
+        font-size: 20px;
+    }
+
+    .info-grid {
+        gap: 14px;
+    }
+
+    .info-item {
+        min-height: 145px;
+        padding: 20px;
+    }
+
+    .info-item .value {
+        font-size: 15px;
+    }
+
+    .about-card,
+    .rules-card,
+    .announcement-preview-card,
+    .announcement,
+    .card,
+    .panel {
+        padding: 23px;
+    }
+
+    .about-card p,
+    .rules-card p,
+    .announcement p,
+    .announcement-preview-card p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .page-header {
+        min-height: auto;
+        padding: 55px 0 35px;
+    }
+
+    .page-header h1 {
+        font-size: 36px;
+    }
+
+    .page-header p {
+        font-size: 15px;
+    }
+
+    .rules-list li {
+        gap: 12px;
+        padding: 15px;
+
+        font-size: 14px;
+    }
+
+    .rules-list li::before {
+        width: 31px;
+        height: 31px;
+
+        font-size: 12px;
+    }
+
+    .fungun-page .hero {
+        padding: 45px 0 25px;
+    }
+
+    .fungun-page .hero h1 {
+        font-size: 32px;
+    }
+
+    #rehber-video .about-card {
+        padding: 8px;
+    }
+
+    .community-socials {
+        gap: 13px;
+    }
+
+    .social-btn {
+        min-width: 185px;
+    }
+
+    footer {
+        margin-top: 20px;
+        padding: 40px 0 25px;
+    }
+
+    .footer-logo {
+        font-size: 21px;
+    }
+
+    .footer-links {
+        gap: 14px 20px;
+    }
+
+    .scroll-to-top {
+        right: 17px;
+        bottom: 17px;
+
+        width: 43px;
+        height: 43px;
+    }
+}
+
+
+/* =========================================================
+   28. TELEFON EKRANLARI
+   ========================================================= */
+
+@media (max-width: 560px) {
+    .header-btn {
+        display: none;
+    }
+
+    .brand,
+    .nav-logo {
+        font-size: 15px;
+        letter-spacing: 0.2px;
+    }
+
+    .nav-container {
+        gap: 10px;
+    }
+
+    .nav-right {
+        gap: 10px;
+    }
+
+    .menu-toggle {
+        width: 42px;
+        height: 42px;
+    }
+
+    .hero-content,
+    .hero-card {
+        padding: 25px 19px;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 9vw, 45px);
+    }
+
+    .hero-desc {
+        font-size: 14px;
+    }
+
+    .hero-actions,
+    .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions > a,
+    .actions > a {
+        width: 100%;
+        flex: none;
+    }
+
+    .features-grid,
+    #oyuncu-araclari .features-grid,
+    #adim-adim .features-grid,
+    .admin-grid,
+    .admin-page main > .container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feature-card {
+        min-height: auto;
+        padding: 23px;
+    }
+
+    .feature-card p {
+        margin-bottom: 20px;
+    }
+
+    .feature-card .card-btn {
+        width: 100%;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .info-item {
+        min-height: 140px;
+        padding: 16px;
+    }
+
+    .info-item i {
+        font-size: 21px;
+    }
+
+    .info-item .label {
+        font-size: 12px;
+    }
+
+    .info-item .value {
+        font-size: 14px;
+    }
+
+    .top-3-grid {
+        gap: 8px;
+    }
+
+    .top-player {
+        min-height: 125px;
+        padding: 17px 6px;
+    }
+
+    .top-player.first {
+        min-height: 148px;
+    }
+
+    .top-player-name,
+    .top-player.first .top-player-name {
+        font-size: 11px;
+    }
+
+    .top-player-rank {
+        font-size: 30px;
+    }
+
+    .top-player.first .top-player-rank {
+        font-size: 36px;
+    }
+
+    .community-socials {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .social-btn {
+        width: 100%;
+    }
+
+    .btn-all-announcements {
+        width: 100%;
+    }
+
+    .card h2 {
+        font-size: 19px;
+    }
+
+    .member {
+        font-size: 14px;
+    }
+
+    .rules-card h2 {
+        font-size: 21px;
+    }
+
+    .announcement h2 {
+        font-size: 22px;
+    }
+
+    #aksiyon-butonlari .container > div {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #aksiyon-butonlari .btn-connect {
+        width: 100%;
+    }
+
+    .footer-links {
+        gap: 12px 18px;
+    }
+
+    .footer-links a {
+        font-size: 13px;
+    }
+
+    .footer-copyright {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   29. ÇOK KÜÇÜK TELEFON EKRANLARI
+   ========================================================= */
+
+@media (max-width: 360px) {
+    .brand,
+    .nav-logo {
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-content,
+    .hero-card {
+        padding: 22px 15px;
+    }
+
+    .section-title {
+        font-size: 21px;
+    }
+
+    .server-ip-box {
+        gap: 7px;
+        font-size: 12px;
+    }
+
+    .server-status-badge {
+        padding: 14px;
+    }
+
+    .status-col-value {
+        font-size: 12px;
+    }
+
+    .status-col-header {
+        font-size: 10px;
+    }
+
+    .top-3-grid {
+        gap: 6px;
+    }
+
+    .top-player-name,
+    .top-player.first .top-player-name {
+        font-size: 10px;
+    }
+
+    .info-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-card,
+    .rules-card,
+    .announcement-preview-card,
+    .announcement,
+    .card {
+        padding: 18px;
+    }
+}
+
+
+/* =========================================================
+   30. DOKUNMATİK CİHAZLAR
+   ========================================================= */
+
+@media (hover: none) {
+    .feature-card:hover,
+    .top-player:hover,
+    .info-item:hover,
+    .card:hover,
+    .announcement:hover,
+    .social-btn:hover,
+    .server-ip-box:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   31. HAREKET AZALTMA VE ERİŞİLEBİLİRLİK
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =========================================================
+   ŞEHRİN EFENDİLERİ
+   ORTAK TASARIM DOSYASI SONU
+   ========================================================= */
+   /* Ana sayfa bağlantı butonları */
+
+.hero-actions {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-actions .btn-connect,
+.hero-actions .server-ip-box {
+    min-height: 50px;
+    margin: 0;
+    padding: 12px 18px;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn-connect,
+    .hero-actions .server-ip-box {
+        width: 100%;
+        flex: none;
+    }
+}
+/* =========================================================
+   32. ANA SAYFA - GENİŞ YATAY GİRİŞ PANELİ
+   ========================================================= */
+
+body:not(.fungun-page) .hero {
+    min-height: 500px;
+    padding: 70px 0 85px;
+    justify-content: center;
+}
+
+body:not(.fungun-page) .hero-content {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 1fr);
+
+    grid-template-areas:
+        "eyebrow actions"
+        "title   actions"
+        "desc    status";
+
+    column-gap: 45px;
+    row-gap: 0;
+
+    width: 100%;
+    max-width: 100%;
+
+    padding: 48px 45px;
+
+    background: linear-gradient(
+        115deg,
+        rgba(3, 12, 22, 0.96),
+        rgba(5, 20, 33, 0.88)
+    );
+
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow-large);
+}
+
+body:not(.fungun-page) .hero .eyebrow {
+    grid-area: eyebrow;
+
+    margin-bottom: 14px;
+}
+
+body:not(.fungun-page) .hero h1 {
+    grid-area: title;
+
+    margin-bottom: 20px;
+
+    font-size: clamp(42px, 4.5vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+}
+
+body:not(.fungun-page) .hero-desc {
+    grid-area: desc;
+
+    max-width: 100%;
+    margin: 0;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+body:not(.fungun-page) .hero-actions {
+    grid-area: actions;
+
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    align-self: end;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    width: 100%;
+    margin: 0 0 20px;
+}
+
+body:not(.fungun-page) .hero-actions .btn-connect,
+body:not(.fungun-page) .hero-actions .server-ip-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+
+    margin: 0;
+    padding: 13px 16px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+body:not(.fungun-page) .hero-actions .btn-connect {
+    flex: 1 1 155px;
+}
+
+body:not(.fungun-page) .hero-actions .server-ip-box {
+    flex: 1.5 1 245px;
+
+    gap: 9px;
+}
+
+body:not(.fungun-page) .server-status-badge {
+    grid-area: status;
+
+    align-self: start;
+
+    width: 100%;
+    margin: 0;
+    padding: 22px 18px;
+
+    gap: 14px;
+
+    background: rgba(0, 7, 14, 0.65);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+}
+
+body:not(.fungun-page) .status-col-header {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+body:not(.fungun-page) .status-col-value {
+    font-size: 14px;
+}
+
+body:not(.fungun-page) .scroll-indicator {
+    bottom: 20px;
+}
+
+
+/* =========================================================
+   GENİŞ YATAY PANEL - TABLET VE MOBİL
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    body:not(.fungun-page) .hero {
+        min-height: auto;
+        padding: 45px 0 70px;
+    }
+
+    body:not(.fungun-page) .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "eyebrow"
+            "title"
+            "desc"
+            "actions"
+            "status";
+
+        max-width: 760px;
+
+        padding: 35px 30px;
+
+        text-align: center;
+    }
+
+    body:not(.fungun-page) .hero .eyebrow {
+        justify-content: center;
+    }
+
+    body:not(.fungun-page) .hero h1 {
+        font-size: clamp(38px, 7vw, 58px);
+    }
+
+    body:not(.fungun-page) .hero-desc {
+        max-width: 600px;
+        margin-inline: auto;
+    }
+
+    body:not(.fungun-page) .hero-actions {
+        margin: 28px 0 20px;
+    }
+
+    body:not(.fungun-page) .server-status-badge {
+        text-align: left;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    body:not(.fungun-page) .hero {
+        padding: 35px 0 60px;
+    }
+
+    body:not(.fungun-page) .hero-content {
+        padding: 28px 22px;
+    }
+
+    body:not(.fungun-page) .hero h1 {
+        font-size: clamp(34px, 8vw, 48px);
+        letter-spacing: -1px;
+    }
+
+    body:not(.fungun-page) .hero-desc {
+        font-size: 14px;
+    }
+
+    body:not(.fungun-page) .hero-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    body:not(.fungun-page) .hero-actions .btn-connect,
+    body:not(.fungun-page) .hero-actions .server-ip-box {
+        flex: none;
+
+        width: 100%;
+        min-height: 50px;
+    }
+
+    body:not(.fungun-page) .server-status-badge {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 14px;
+        padding: 18px;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    body:not(.fungun-page) .hero-content {
+        padding: 24px 16px;
+    }
+
+    body:not(.fungun-page) .hero h1 {
+        font-size: 32px;
+    }
+
+    body:not(.fungun-page) .hero-actions .server-ip-box {
+        font-size: 12px;
+        padding: 12px 8px;
+    }
+}
+/* 33. Sağ panel dikey ortalama */
+
+@media (min-width: 1001px) {
+
+    body:not(.fungun-page) .hero-right {
+        grid-column: 2;
+        grid-row: 1 / -1;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        align-self: center;
+
+        width: 100%;
+        min-width: 0;
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    body:not(.fungun-page) .hero-right {
+        display: contents;
+    }
+
+}
+/* =========================================================
+   34. ALT SAYFALAR - ŞEHRİN EFENDİLERİ BAŞLIĞI
+   ========================================================= */
+
+.admin-page .page-header .eyebrow,
+.rules-page .page-header .eyebrow,
+.announcements-page .page-header .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+    padding: 9px 22px;
+
+    background: rgba(3, 12, 22, 0.90);
+
+    border: 1px solid rgba(66, 217, 232, 0.35);
+    border-radius: 8px;
+
+    color: #42d9e8;
+
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    text-shadow: 0 0 10px rgba(66, 217, 232, 0.20);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.20);
+}
+
+
+/* Mobil görünüm */
+
+@media (max-width: 768px) {
+
+    .admin-page .page-header .eyebrow,
+    .rules-page .page-header .eyebrow,
+    .announcements-page .page-header .eyebrow {
+        font-size: 14px;
+        letter-spacing: 2px;
+        padding: 8px 16px;
+        margin-bottom: 16px;
+    }
+
+}
