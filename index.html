@@ -54,6 +54,20 @@
     </script>
 
     <link rel="stylesheet" href="theme.css">
+    <style>
+        /* Bağlantı gizliyken menü yerinde kalır. */
+        #btn-header-connect {
+            display: inline-flex;
+            transition: opacity 180ms ease, visibility 180ms,
+                        background var(--transition-smooth), color var(--transition-smooth),
+                        transform var(--transition-smooth);
+        }
+        #btn-header-connect[inert] {
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
 </head>
 <body>
 
@@ -75,7 +89,7 @@
                     <li><a href="#topluluk">Topluluk</a></li>
                 </ul>
 
-                <a href="steam://connect/95.173.173.81:27015" id="btn-header-connect" class="header-btn">SUNUCUYA BAĞLAN</a>
+                <a href="steam://connect/95.173.173.81:27015" id="btn-header-connect" inert class="header-btn">SUNUCUYA BAĞLAN</a>
 
                 <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Menüyü aç" aria-controls="nav-links" aria-expanded="false">
                     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -358,6 +372,28 @@
         document.addEventListener('DOMContentLoaded', () => {
 
             document.getElementById("year").textContent = new Date().getFullYear();
+
+            const header = document.getElementById('header');
+            const headerConnect = document.getElementById('btn-header-connect');
+            const heroCard = document.querySelector('#hero .hero-content');
+
+            // Kartın alt kenarı sabit menünün arkasına geçince bağlantıyı göster.
+            function syncConnectButton() {
+                const cardBottom = heroCard.getBoundingClientRect().bottom;
+                const headerBottom = header.getBoundingClientRect().bottom;
+                headerConnect.toggleAttribute('inert', cardBottom > headerBottom);
+            }
+
+            syncConnectButton();
+            window.addEventListener('scroll', syncConnectButton, { passive: true });
+            window.addEventListener('resize', syncConnectButton);
+            window.addEventListener('pageshow', syncConnectButton);
+            heroCard.addEventListener('animationend', syncConnectButton);
+            if ('ResizeObserver' in window) {
+                const layoutObserver = new ResizeObserver(syncConnectButton);
+                layoutObserver.observe(header);
+                layoutObserver.observe(heroCard);
+            }
 
             const copyButton = document.getElementById('copy-ip-btn');
             const copyLabel = document.getElementById('copy-label');
